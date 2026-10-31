@@ -126,7 +126,7 @@ python src/04_mechanism/w10_offset_scale.py
 # 8. Found replicates and review checks (local CPU only)
 python src/06_replicates/w12_found_replicates_pilot.py
 python src/06_replicates/w12_cd_bootstrap.py
-python src/06_replicates/w12_r2_replicate_enet.py                      # R2, pre-registered, about 1.6 h (CV alpha dominates)
+python src/06_replicates/w12_r2_replicate_enet.py                      # R2, criterion fixed before the run, about 1.6 h (CV alpha dominates)
 python src/06_replicates/w12_r2_replicate_enet.py --alpha 0.005663194931801593 --max-group 50 \
        --lams 0,100,300,1000,3000 --out w12_r2b_replicate_enet.json    # R2b, exploratory follow-up
 python src/06_replicates/w13_review_checks.py
@@ -160,4 +160,4 @@ Used on Kaggle (R 4.6.1): minfi 1.58.0, wateRmelon 2.18.0, IlluminaHumanMethylat
 
 ## License
 
-License: to be decided at publication.
+To be decided before the repository is made public. Several files in `src/03_models/` (`maple_arms.py`, `w5_arms.py`, `w7_arms.py`, `w8_arms.py`) replicate MAPLE's training code, which is released under GPL-3.0, so a GPL-3.0-compatible licence is expected.
