@@ -1,0 +1,2 @@
+{"mode":"run","max_epoch":6000,"session_wall_min":90,
+ "jobs":[{"arm":"cp300dec","seed":0,"patience":300,"wall_min":85}]}

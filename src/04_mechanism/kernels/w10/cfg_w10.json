@@ -1,0 +1,85 @@
+{
+ "mode": "run",
+ "jobs": [
+  {
+   "arm": "cpWpb",
+   "seed": 0,
+   "shift": 1,
+   "patience": 300,
+   "wall_min": 150,
+   "max_epoch": 6000,
+   "train_fn": "w7",
+   "labels": "w7_pseudobatch.csv"
+  },
+  {
+   "arm": "cpXpb",
+   "seed": 0,
+   "shift": 1,
+   "patience": 300,
+   "wall_min": 150,
+   "max_epoch": 6000,
+   "train_fn": "w7",
+   "labels": "w7_pseudobatch.csv"
+  },
+  {
+   "arm": "cpWpb",
+   "seed": 0,
+   "shift": 3,
+   "patience": 300,
+   "wall_min": 150,
+   "max_epoch": 6000,
+   "train_fn": "w7",
+   "labels": "w7_pseudobatch.csv"
+  },
+  {
+   "arm": "cpXpb",
+   "seed": 0,
+   "shift": 3,
+   "patience": 300,
+   "wall_min": 150,
+   "max_epoch": 6000,
+   "train_fn": "w7",
+   "labels": "w7_pseudobatch.csv"
+  },
+  {
+   "arm": "cpWpb",
+   "seed": 1,
+   "shift": 1,
+   "patience": 300,
+   "wall_min": 150,
+   "max_epoch": 6000,
+   "train_fn": "w7",
+   "labels": "w7_pseudobatch.csv"
+  },
+  {
+   "arm": "cpXpb",
+   "seed": 1,
+   "shift": 1,
+   "patience": 300,
+   "wall_min": 150,
+   "max_epoch": 6000,
+   "train_fn": "w7",
+   "labels": "w7_pseudobatch.csv"
+  },
+  {
+   "arm": "cpWpb",
+   "seed": 1,
+   "shift": 3,
+   "patience": 300,
+   "wall_min": 150,
+   "max_epoch": 6000,
+   "train_fn": "w7",
+   "labels": "w7_pseudobatch.csv"
+  },
+  {
+   "arm": "cpXpb",
+   "seed": 1,
+   "shift": 3,
+   "patience": 300,
+   "wall_min": 150,
+   "max_epoch": 6000,
+   "train_fn": "w7",
+   "labels": "w7_pseudobatch.csv"
+  }
+ ]
+}

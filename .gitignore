@@ -1,0 +1,10 @@
+# Inputs and intermediates (see data/README.md); only the README of data/ is tracked
+data/*
+!data/README.md
+
+*.npy
+*.npz
+*.pt
+__pycache__/
+*.pyc
+build/

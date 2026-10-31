@@ -1,0 +1,77 @@
+{
+ "mode": "run",
+ "jobs": [
+  {
+   "arm": "mixA_0p2",
+   "seed": 1,
+   "patience": 300,
+   "wall_min": 110,
+   "max_epoch": 6000,
+   "train_fn": "w8",
+   "reg": {
+    "kind": "mixA",
+    "value": 0.2
+   }
+  },
+  {
+   "arm": "mixA_0p2",
+   "seed": 2,
+   "patience": 300,
+   "wall_min": 110,
+   "max_epoch": 6000,
+   "train_fn": "w8",
+   "reg": {
+    "kind": "mixA",
+    "value": 0.2
+   }
+  },
+  {
+   "arm": "noise_0p01",
+   "seed": 1,
+   "patience": 300,
+   "wall_min": 110,
+   "max_epoch": 6000,
+   "train_fn": "w8",
+   "reg": {
+    "kind": "noise",
+    "value": 0.01
+   }
+  },
+  {
+   "arm": "noise_0p01",
+   "seed": 2,
+   "patience": 300,
+   "wall_min": 110,
+   "max_epoch": 6000,
+   "train_fn": "w8",
+   "reg": {
+    "kind": "noise",
+    "value": 0.01
+   }
+  },
+  {
+   "arm": "wd_1e-4",
+   "seed": 1,
+   "patience": 300,
+   "wall_min": 110,
+   "max_epoch": 6000,
+   "train_fn": "w8",
+   "reg": {
+    "kind": "wd",
+    "value": 0.0001
+   }
+  },
+  {
+   "arm": "wd_1e-4",
+   "seed": 2,
+   "patience": 300,
+   "wall_min": 110,
+   "max_epoch": 6000,
+   "train_fn": "w8",
+   "reg": {
+    "kind": "wd",
+    "value": 0.0001
+   }
+  }
+ ]
+}

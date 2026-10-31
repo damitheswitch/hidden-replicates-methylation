@@ -1,0 +1,362 @@
+{
+ "val:s0:cp300-dp300_ens2_dupgroups": {
+  "mae_diff_p2.5": -0.3194853815819454,
+  "mae_diff_p97.5": -0.23981477915490593,
+  "mae_diff_mean": -0.2798648296029045
+ },
+ "val:s0:cpWpb-dp300_ens2_dupgroups": {
+  "mae_diff_p2.5": -0.3548438115933852,
+  "mae_diff_p97.5": -0.2175940572026691,
+  "mae_diff_mean": -0.287165232887661
+ },
+ "val:s0:cpXpb-dp300_ens2_dupgroups": {
+  "mae_diff_p2.5": -0.3675471227310599,
+  "mae_diff_p97.5": -0.27109187847916577,
+  "mae_diff_mean": -0.3195949752658654
+ },
+ "val:s1:cp300-dp300_ens2_dupgroups": {
+  "mae_diff_p2.5": -0.2435359889565097,
+  "mae_diff_p97.5": -0.17088780236493653,
+  "mae_diff_mean": -0.20720337044062206
+ },
+ "val:s1:cpWpb-dp300_ens2_dupgroups": {
+  "mae_diff_p2.5": -0.503611303688241,
+  "mae_diff_p97.5": -0.3416752064039921,
+  "mae_diff_mean": -0.4233575195066935
+ },
+ "val:s1:cpXpb-dp300_ens2_dupgroups": {
+  "mae_diff_p2.5": -0.3626624906360269,
+  "mae_diff_p97.5": -0.2835610976066691,
+  "mae_diff_mean": -0.32248838834409443
+ },
+ "val:s3:cp300-dp300_ens2_dupgroups": {
+  "mae_diff_p2.5": -0.166244410247768,
+  "mae_diff_p97.5": -0.07613496816380139,
+  "mae_diff_mean": -0.12065193668120772
+ },
+ "val:s3:cpWpb-dp300_ens2_dupgroups": {
+  "mae_diff_p2.5": -0.35682930915063643,
+  "mae_diff_p97.5": -0.23230134011377226,
+  "mae_diff_mean": -0.29442784441053993
+ },
+ "val:s3:cpXpb-dp300_ens2_dupgroups": {
+  "mae_diff_p2.5": -0.04868094808291921,
+  "mae_diff_p97.5": 0.0379382889526724,
+  "mae_diff_mean": -0.005187937728368698
+ },
+ "val:s0r:cp300-dp300_ens2_dupgroups": {
+  "mae_diff_p2.5": -0.28572056732011014,
+  "mae_diff_p97.5": -0.21134119670906404,
+  "mae_diff_mean": -0.24864335710347385
+ },
+ "val:s0r:cpWpb-dp300_ens2_dupgroups": {
+  "mae_diff_p2.5": -0.32145793247960125,
+  "mae_diff_p97.5": -0.18918812380963987,
+  "mae_diff_mean": -0.2559437603882304
+ },
+ "val:s0r:cpXpb-dp300_ens2_dupgroups": {
+  "mae_diff_p2.5": -0.3334954033367143,
+  "mae_diff_p97.5": -0.24374680862048498,
+  "mae_diff_mean": -0.28837350276643475
+ },
+ "cohort:GSE55763:s0:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.14752221619585784,
+  "mae_diff_p97.5": -0.05261232500278892,
+  "mae_diff_mean": -0.10029148382566559
+ },
+ "cohort:GSE55763:s0:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": 0.23501142504457198,
+  "mae_diff_p97.5": 0.479281860669704,
+  "mae_diff_mean": 0.3560950456743818
+ },
+ "cohort:GSE55763:s0:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.13551615094875955,
+  "mae_diff_p97.5": -0.012115174067667728,
+  "mae_diff_mean": -0.07402542656779197
+ },
+ "cohort:GSE55763:s1:cp300-dp300_ens2": {
+  "mae_diff_p2.5": 0.09453716773296486,
+  "mae_diff_p97.5": 0.1698457761227286,
+  "mae_diff_mean": 0.13237448360306556
+ },
+ "cohort:GSE55763:s1:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.0038074728262695967,
+  "mae_diff_p97.5": 0.3063438324736948,
+  "mae_diff_mean": 0.15033508384173352
+ },
+ "cohort:GSE55763:s1:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.18326672280894593,
+  "mae_diff_p97.5": -0.11677390095945625,
+  "mae_diff_mean": -0.1503905485579388
+ },
+ "cohort:GSE55763:s3:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.618451679249995,
+  "mae_diff_p97.5": -0.478334156159432,
+  "mae_diff_mean": -0.5480345502749097
+ },
+ "cohort:GSE55763:s3:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.03418897535742789,
+  "mae_diff_p97.5": 0.09538468976924974,
+  "mae_diff_mean": 0.0292749402705747
+ },
+ "cohort:GSE55763:s3:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": 0.10414624189786513,
+  "mae_diff_p97.5": 0.19938910232576948,
+  "mae_diff_mean": 0.15182252757442366
+ },
+ "cohort:GSE55763:s0r:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.10648605951073606,
+  "mae_diff_p97.5": -0.02405410585771122,
+  "mae_diff_mean": -0.0655526352659536
+ },
+ "cohort:GSE55763:s0r:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": 0.2763264830519514,
+  "mae_diff_p97.5": 0.506620740233961,
+  "mae_diff_mean": 0.3908338942340938
+ },
+ "cohort:GSE55763:s0r:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.094910643459023,
+  "mae_diff_p97.5": 0.016140783592812517,
+  "mae_diff_mean": -0.039286578008079984
+ },
+ "cohort:GSE87571:s0:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.4925663461287815,
+  "mae_diff_p97.5": -0.2795063944260281,
+  "mae_diff_mean": -0.3873684887170792
+ },
+ "cohort:GSE87571:s0:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.921782488067945,
+  "mae_diff_p97.5": -0.6228256520032882,
+  "mae_diff_mean": -0.7728477853686015
+ },
+ "cohort:GSE87571:s0:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.8017605714400609,
+  "mae_diff_p97.5": -0.5300758091608683,
+  "mae_diff_mean": -0.6687993792649904
+ },
+ "cohort:GSE87571:s1:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.9422696128288904,
+  "mae_diff_p97.5": -0.7278965483109154,
+  "mae_diff_mean": -0.8387482855908078
+ },
+ "cohort:GSE87571:s1:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -1.5877035651604334,
+  "mae_diff_p97.5": -1.1785436108509701,
+  "mae_diff_mean": -1.3833334950215022
+ },
+ "cohort:GSE87571:s1:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.9257903604904807,
+  "mae_diff_p97.5": -0.6936034490267434,
+  "mae_diff_mean": -0.8124916747433344
+ },
+ "cohort:GSE87571:s3:cp300-dp300_ens2": {
+  "mae_diff_p2.5": 0.4993009845018385,
+  "mae_diff_p97.5": 0.7525148088534673,
+  "mae_diff_mean": 0.6261125525519053
+ },
+ "cohort:GSE87571:s3:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.08844308447837863,
+  "mae_diff_p97.5": 0.23262885638078015,
+  "mae_diff_mean": 0.07124606790971756
+ },
+ "cohort:GSE87571:s3:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.05702223642667141,
+  "mae_diff_p97.5": 0.1665271977186203,
+  "mae_diff_mean": 0.053936041900634765
+ },
+ "cohort:GSE87571:s0r:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.39231026180585216,
+  "mae_diff_p97.5": -0.18949584623177873,
+  "mae_diff_mean": -0.29151234498818723
+ },
+ "cohort:GSE87571:s0r:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.8201633902788162,
+  "mae_diff_p97.5": -0.5341070111989977,
+  "mae_diff_mean": -0.6769916416397095
+ },
+ "cohort:GSE87571:s0r:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.699912212808927,
+  "mae_diff_p97.5": -0.4417824877500538,
+  "mae_diff_mean": -0.5729432355360985
+ },
+ "cohort:GSE210254:s0:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.2798736082736985,
+  "mae_diff_p97.5": -0.12106639658996811,
+  "mae_diff_mean": -0.20088049209725267
+ },
+ "cohort:GSE210254:s0:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.20700413845337853,
+  "mae_diff_p97.5": -0.016591069544223125,
+  "mae_diff_mean": -0.10989664689560805
+ },
+ "cohort:GSE210254:s0:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.3260405302954266,
+  "mae_diff_p97.5": -0.1307843848326359,
+  "mae_diff_mean": -0.2292149266732509
+ },
+ "cohort:GSE210254:s1:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.3051614759539473,
+  "mae_diff_p97.5": -0.11884927296366508,
+  "mae_diff_mean": -0.2119310539883806
+ },
+ "cohort:GSE210254:s1:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.3215116040334953,
+  "mae_diff_p97.5": -0.09154141067098732,
+  "mae_diff_mean": -0.20682787234012617
+ },
+ "cohort:GSE210254:s1:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.13166927838053555,
+  "mae_diff_p97.5": 0.027188759974200758,
+  "mae_diff_mean": -0.051286751206111536
+ },
+ "cohort:GSE210254:s3:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.19807724970828441,
+  "mae_diff_p97.5": 0.10492992165424096,
+  "mae_diff_mean": -0.047226403487317915
+ },
+ "cohort:GSE210254:s3:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.37762902372236923,
+  "mae_diff_p97.5": -0.021336169659864998,
+  "mae_diff_mean": -0.19955284224970712
+ },
+ "cohort:GSE210254:s3:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.24480255130579268,
+  "mae_diff_p97.5": 0.05343776710133129,
+  "mae_diff_mean": -0.09582529058637727
+ },
+ "cohort:GSE210254:s0r:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.28819284058342415,
+  "mae_diff_p97.5": -0.1328734996200968,
+  "mae_diff_mean": -0.21088483086139986
+ },
+ "cohort:GSE210254:s0r:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.21336468598688496,
+  "mae_diff_p97.5": -0.029716891843556668,
+  "mae_diff_mean": -0.11990098565975522
+ },
+ "cohort:GSE210254:s0r:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.337133417564653,
+  "mae_diff_p97.5": -0.14147639111420945,
+  "mae_diff_mean": -0.23921926543739813
+ },
+ "cohort:GSE72680:s0:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.28524014565252487,
+  "mae_diff_p97.5": -0.08742505715739379,
+  "mae_diff_mean": -0.18472558429664182
+ },
+ "cohort:GSE72680:s0:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.361278559171384,
+  "mae_diff_p97.5": -0.1043204865147992,
+  "mae_diff_mean": -0.23127029432077562
+ },
+ "cohort:GSE72680:s0:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.41377981295508726,
+  "mae_diff_p97.5": -0.16482008844614035,
+  "mae_diff_mean": -0.2887374012872096
+ },
+ "cohort:GSE72680:s1:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.45690584706683307,
+  "mae_diff_p97.5": -0.21530634693561063,
+  "mae_diff_mean": -0.3350913679640139
+ },
+ "cohort:GSE72680:s1:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.6798392429947857,
+  "mae_diff_p97.5": -0.3258513490038536,
+  "mae_diff_mean": -0.5004201851573683
+ },
+ "cohort:GSE72680:s1:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.3832576052796452,
+  "mae_diff_p97.5": -0.16802646421617098,
+  "mae_diff_mean": -0.27432805123367615
+ },
+ "cohort:GSE72680:s3:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.6502749165219648,
+  "mae_diff_p97.5": -0.3362216262086743,
+  "mae_diff_mean": -0.4895113147770205
+ },
+ "cohort:GSE72680:s3:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.8350102209275767,
+  "mae_diff_p97.5": -0.46810509052968796,
+  "mae_diff_mean": -0.6480208939982999
+ },
+ "cohort:GSE72680:s3:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.4519749093440273,
+  "mae_diff_p97.5": -0.19680865330080857,
+  "mae_diff_mean": -0.3235538327136347
+ },
+ "cohort:GSE72680:s0r:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.3162706072772699,
+  "mae_diff_p97.5": -0.10882844631710374,
+  "mae_diff_mean": -0.2107528640898966
+ },
+ "cohort:GSE72680:s0r:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.39341653604661286,
+  "mae_diff_p97.5": -0.1234638491945882,
+  "mae_diff_mean": -0.2572975741140304
+ },
+ "cohort:GSE72680:s0r:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.44645836958962115,
+  "mae_diff_p97.5": -0.1848841980580358,
+  "mae_diff_mean": -0.3147646810804644
+ },
+ "cohort:GSE40279:s0:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.07059646602756062,
+  "mae_diff_p97.5": 0.15096927703695096,
+  "mae_diff_mean": 0.04086255856833099
+ },
+ "cohort:GSE40279:s0:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": 0.49838497915397056,
+  "mae_diff_p97.5": 0.9333917651001213,
+  "mae_diff_mean": 0.7170367729406523
+ },
+ "cohort:GSE40279:s0:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.07416387941666643,
+  "mae_diff_p97.5": 0.15698166470001937,
+  "mae_diff_mean": 0.04141264422507073
+ },
+ "cohort:GSE40279:s1:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.12971474667812888,
+  "mae_diff_p97.5": -0.008195595768941126,
+  "mae_diff_mean": -0.06839696292600503
+ },
+ "cohort:GSE40279:s1:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": 0.360860867657099,
+  "mae_diff_p97.5": 0.8964075928269317,
+  "mae_diff_mean": 0.6285176451127811
+ },
+ "cohort:GSE40279:s1:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.26828532186652054,
+  "mae_diff_p97.5": -0.12153736950119903,
+  "mae_diff_mean": -0.19526148362242737
+ },
+ "cohort:GSE40279:s3:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.5130362200783116,
+  "mae_diff_p97.5": -0.3177541881742053,
+  "mae_diff_mean": -0.4144122208480909
+ },
+ "cohort:GSE40279:s3:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": 0.19393066432997166,
+  "mae_diff_p97.5": 0.5313536715461392,
+  "mae_diff_mean": 0.3650516070775414
+ },
+ "cohort:GSE40279:s3:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": 6.056989415241807e-05,
+  "mae_diff_p97.5": 0.1965924084993576,
+  "mae_diff_mean": 0.09876823115726965
+ },
+ "cohort:GSE40279:s0r:cp300-dp300_ens2": {
+  "mae_diff_p2.5": -0.060778528763200924,
+  "mae_diff_p97.5": 0.1371266781476755,
+  "mae_diff_mean": 0.038840420261250244
+ },
+ "cohort:GSE40279:s0r:cpWpb-dp300_ens2": {
+  "mae_diff_p2.5": 0.5087677695995606,
+  "mae_diff_p97.5": 0.9199742929156097,
+  "mae_diff_mean": 0.7150146346335716
+ },
+ "cohort:GSE40279:s0r:cpXpb-dp300_ens2": {
+  "mae_diff_p2.5": -0.06454430940764562,
+  "mae_diff_p97.5": 0.14324169324952335,
+  "mae_diff_mean": 0.03939050591799
+ }
+}
