@@ -1,1 +1,0 @@
-{"id": "<kaggle-user>/maple-v7b-w10", "title": "maple-v7b-w10", "code_file": "kernel.py", "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true, "dataset_sources": ["<kaggle-user>/maple-v7b-inputs", "<kaggle-user>/maple-v7b-w78cfg", "<kaggle-user>/maple-v7b-w10in"], "competition_sources": [], "kernel_sources": []}

@@ -1,1 +1,0 @@
-{"mode":"run","parallel_assume":true,"session_wall_s":9900,"jobs":[{"arm":"cp_full","seed":0,"train":"full","sel":"val","patience":100,"wall_min":90},{"arm":"cp_full","seed":1,"train":"full","sel":"val","patience":100,"wall_min":90}]}
