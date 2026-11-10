@@ -9,6 +9,7 @@ authors:
     given-names: Imad
     affiliation: Xidian University
     orcid: https://orcid.org/0009-0006-3334-6157
+doi: 10.5281/zenodo.24075801
 preferred-citation:
   type: article
   title: "Hidden reuse of DNA methylation arrays across public repositories inflates epigenetic clock accuracy"

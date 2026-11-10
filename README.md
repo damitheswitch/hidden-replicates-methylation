@@ -73,7 +73,7 @@ python -m pytest tests -m "not slow"
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). Paper DOI: TO_BE_FILLED.
+See [CITATION.cff](CITATION.cff). Paper DOI: TO_BE_FILLED. Software archive: https://doi.org/10.5281/zenodo.24075801.
 
 ## License
 
