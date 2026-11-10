@@ -1,10 +1,2 @@
-# Python 3.12.10. Pinned to the versions installed on the machine that produced the local (CPU) results.
-# R packages (Kaggle preprocessing and duplicate QC) are listed in README.md.
-numpy==2.3.5
-pandas==2.3.3
-scikit-learn==1.9.1
-scipy==1.17.1          # required by scikit-learn (not imported directly)
-torch==2.11.0          # local runs: CPU build (2.11.0+cpu); the Kaggle GPU runs used 2.11.0+cu128
-matplotlib==3.10.9
-PyMuPDF==1.28.2        # fig1_schematic.py only (SVG -> PDF/PNG; imported as fitz)
-gdown==6.0.0           # only to re-run the Kaggle kernels outside Kaggle; the kernels pip-install it themselves
+numpy>=1.24,<3
+pandas>=2,<4
