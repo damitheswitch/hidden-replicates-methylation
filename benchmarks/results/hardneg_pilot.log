@@ -1,0 +1,9 @@
+GSE55763 seed 0: Q=1355 R=1356 hard_neg=572 easy=624 amb=159 pos=576
+GSE55763 seed 1: Q=1355 R=1356 hard_neg=574 easy=623 amb=158 pos=576
+GSE55763 seed 2: Q=1355 R=1356 hard_neg=530 easy=676 amb=149 pos=534
+GSE210255 seed 0: Q=697 R=697 hard_neg=244 easy=441 amb=12 pos=346
+GSE210255 seed 1: Q=697 R=697 hard_neg=233 easy=452 amb=12 pos=334
+GSE210255 seed 2: Q=697 R=697 hard_neg=248 easy=437 amb=12 pos=352
+PILOT GSE55763: positives=576 hard negatives=572
+PILOT GSE210255: positives=346 hard negatives=244
+GO

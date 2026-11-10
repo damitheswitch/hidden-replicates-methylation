@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "methylaudit"
+version = "0.2.2"
+description = "Audit candidate profile matches and identity evidence in DNA-methylation datasets"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24,<3", "pandas>=2,<4"]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=12,<27"]
+test = ["pytest", "pyarrow"]
+
+[project.scripts]
+methylaudit = "methylaudit.cli:main"
+
+[tool.setuptools]
+packages = ["methylaudit"]
+
+[tool.pytest.ini_options]
+markers = ["slow: needs the project's large local data files"]
+
+

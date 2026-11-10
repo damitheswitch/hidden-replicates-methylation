@@ -83,10 +83,6 @@ sets = [('R2', runs_of(r2), True)]
 if R2B_DONE:
     sets.append(('R2b', runs_of(r2b), False))
 out['b'] = {nm: rr for nm, rr, _ in sets}
-base = [r for r in sets[0][1] if r['kind'] == 'lam' and r['lam'] == 0][0]
-axb.axvline(0.8 * base['x'], color=S.RULE, lw=0.7, ls=(0, (3, 2)), zorder=0)
-axb.axhline(base['y'] + 0.1, color=S.RULE, lw=0.7, ls=(0, (3, 2)), zorder=0)
-axb.fill_between([0.7, 0.8 * base['x']], [3.1, 3.1], [base['y'] + 0.1] * 2, color='#efeef4', lw=0, zorder=0)
 axb.set_xlim(0.78, 1.38)
 axb.set_ylim(3.18, 4.05)
 seen = set()
