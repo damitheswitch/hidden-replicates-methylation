@@ -1,4 +1,5 @@
 """Command line: methylaudit --train train.parquet --test test.parquet --out report/"""
+
 import argparse
 import sys
 
@@ -13,7 +14,11 @@ def _read(path):
     p = str(path).lower()
     if p.endswith((".parquet", ".pq")):
         df = pd.read_parquet(path)
-        return df if df.index.name or not isinstance(df.index, pd.RangeIndex) else df.set_index(df.columns[0])
+        return (
+            df
+            if df.index.name or not isinstance(df.index, pd.RangeIndex)
+            else df.set_index(df.columns[0])
+        )
     sep = "\t" if (".tsv" in p or ".txt" in p) else ","
     return pd.read_csv(path, sep=sep, index_col=0)
 
@@ -28,13 +33,18 @@ def main(argv=None):
         from pathlib import Path
         import json
         from .graph import build_partitions
+
         parser = argparse.ArgumentParser(prog="methylaudit graph")
         parser.add_argument("--records", required=True)
         parser.add_argument("--pairs", required=True)
         parser.add_argument("--out", required=True)
         parser.add_argument("--total-benchmark-records", type=int)
         args = parser.parse_args(argv[1:])
-        result = build_partitions(pd.read_csv(args.records), pd.read_csv(args.pairs), benchmark_population_size=args.total_benchmark_records)
+        result = build_partitions(
+            pd.read_csv(args.records),
+            pd.read_csv(args.pairs),
+            benchmark_population_size=args.total_benchmark_records,
+        )
         dest = Path(args.out)
         dest.mkdir(parents=True, exist_ok=False)
         result.ledger.drop(columns=["a", "b"]).to_csv(dest / "ledger.csv", index=False)
@@ -42,29 +52,54 @@ def main(argv=None):
         (dest / "checks.json").write_text(json.dumps(result.checks, indent=2))
         print("Graph output:", dest)
         return 0
-    a = argparse.ArgumentParser(prog="methylaudit", description="Find candidate profile matches between training and test samples.")
-    a.add_argument("--train", required=True, help="CpGs x samples table (parquet/csv/tsv)")
+    a = argparse.ArgumentParser(
+        prog="methylaudit",
+        description="Find candidate profile matches between training and test samples.",
+    )
+    a.add_argument(
+        "--train", required=True, help="CpGs x samples table (parquet/csv/tsv)"
+    )
     a.add_argument("--test", required=True)
-    a.add_argument("--train-meta", help="table indexed by sample id with age/dataset columns")
+    a.add_argument(
+        "--train-meta", help="table indexed by sample id with age/dataset columns"
+    )
     a.add_argument("--test-meta")
-    a.add_argument("--age-col", default="age"); a.add_argument("--dataset-col", default="dataset")
+    a.add_argument("--age-col", default="age")
+    a.add_argument("--dataset-col", default="dataset")
     a.add_argument("--out", default="report")
     a.add_argument("--min-joint", type=int, default=1000)
     a.add_argument("--age-tol", type=float, default=0.5)
     a.add_argument("--target-concordance", type=float, default=0.9)
     a.add_argument("--fallback-threshold", type=float, default=0.9975)
-    a.add_argument("--approx-impute", action="store_true", help="mean-impute NaN, skip pairwise-complete r")
-    a.add_argument("--chunk", type=int); a.add_argument("--n-perm", type=int, default=200)
+    a.add_argument(
+        "--approx-impute",
+        action="store_true",
+        help="mean-impute NaN, skip pairwise-complete r",
+    )
+    a.add_argument("--chunk", type=int)
+    a.add_argument("--n-perm", type=int, default=200)
     o = a.parse_args(argv)
-    res = audit(_read(o.train), _read(o.test),
-                _read(o.train_meta) if o.train_meta else None, _read(o.test_meta) if o.test_meta else None,
-                age_col=o.age_col, dataset_col=o.dataset_col, min_joint=o.min_joint, age_tol=o.age_tol,
-                target_concordance=o.target_concordance, fallback_threshold=o.fallback_threshold,
-                approx_impute=o.approx_impute, chunk=o.chunk, n_perm=o.n_perm)
+    res = audit(
+        _read(o.train),
+        _read(o.test),
+        _read(o.train_meta) if o.train_meta else None,
+        _read(o.test_meta) if o.test_meta else None,
+        age_col=o.age_col,
+        dataset_col=o.dataset_col,
+        min_joint=o.min_joint,
+        age_tol=o.age_tol,
+        target_concordance=o.target_concordance,
+        fallback_threshold=o.fallback_threshold,
+        approx_impute=o.approx_impute,
+        chunk=o.chunk,
+        n_perm=o.n_perm,
+    )
     save(res, o.out)
     s = res.summary()
-    print(f"threshold r>={res.threshold:.4f} ({'calibrated' if res.calibrated else 'FALLBACK'}); "
-          f"{s['n_copies']}/{s['n_test']} test samples flagged as candidates ({s['n_exact']} numerically exact). Report: {o.out}/report.md")
+    print(
+        f"threshold r>={res.threshold:.4f} ({'calibrated' if res.calibrated else 'FALLBACK'}); "
+        f"{s['n_copies']}/{s['n_test']} test samples flagged as candidates ({s['n_exact']} numerically exact). Report: {o.out}/report.md"
+    )
     return 0
 
 
