@@ -3,11 +3,13 @@ import numpy as np
 import pandas as pd
 
 def historical_r4(raw_a,residual_a,raw_b,residual_b,*,margin=.001,residual_floor=.60,singleton_floor=.9975):
-    """Reciprocal best, either-direction margin and residual floor; no general raw-r floor.
+    """Apply the historical reciprocal-best candidate rule to preprocessed groups.
 
-    Caller supplies finite B1-transformed groups and enforces distinct split/series groups.
-    np.argmax ties and singleton behavior reproduce B1. Flags are candidates, not truth.
-    """
+    raw_a, raw_b: finite raw transformed sample matrices. residual_a, residual_b:
+    aligned residual matrices. margin: required margin in either direction.
+    residual_floor: minimum residual score. singleton_floor: raw score for a
+    singleton comparison. Returns a DataFrame of reciprocal matches and flags.
+    The caller must enforce distinct split or series groups; flags are candidates."""
     a=np.asarray(raw_a,np.float32);b=np.asarray(raw_b,np.float32);x=np.asarray(residual_a,np.float32);y=np.asarray(residual_b,np.float32)
     if a.ndim!=2 or b.ndim!=2 or x.shape!=a.shape or y.shape!=b.shape or a.shape[1]!=b.shape[1] or not len(a) or not len(b):raise ValueError('aligned nonempty transformed matrices required')
     if not all(np.isfinite(z).all() for z in (a,b,x,y)):raise ValueError('transformed matrices must be finite')

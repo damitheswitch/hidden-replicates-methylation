@@ -12,14 +12,12 @@ class GraphResult:
     checks: dict
 
 def build_partitions(records, pairs, *, benchmark_population_size=None):
-    """Create reproducible within and combined masks from explicitly labelled edges.
+    """Create within and combined masks from labelled relationship edges.
 
-    records: dataset_id, sample_id, partition (train or bench).
-    pairs: dataset_a, sample_a, dataset_b, sample_b, evidence, disposition.
-    evidence: same_array, exact_profile, correlation_candidate, or unresolved.
-    disposition: unreviewed, unresolved, different_donor, or same_donor_distinct.
-    Contradictory components are quarantined, including transitive contradictions.
-    """
+    records: DataFrame with dataset_id, sample_id, and partition. pairs: DataFrame
+    with endpoint keys, evidence, and disposition. benchmark_population_size:
+    optional total benchmark count for scope reporting. Contradictory components
+    are quarantined. Returns a GraphResult containing ledger, masks, and checks."""
     r=records.copy(); e=pairs.copy()
     required={'dataset_id','sample_id','partition'}
     if not required.issubset(r): raise ValueError('records require dataset_id, sample_id, partition')

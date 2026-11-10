@@ -4,6 +4,9 @@ from pathlib import Path
 
 
 def save(res, out):
+    """Write audit outputs to a directory.
+
+    res: AuditResult to write. out: output directory path. Returns None."""
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     res.matches.to_csv(out / "matches.csv")
     res.curve.to_csv(out / "concordance_curve.csv", index=False)
@@ -14,6 +17,9 @@ def save(res, out):
 
 
 def markdown(res):
+    """Render an audit report.
+
+    res: AuditResult to summarize. Returns the report as a Markdown string."""
     s = res.summary(); m = res.matches
     how = ("calibrated from the age-concordance curve" if res.calibrated else
            "FALLBACK: curve never reached the target concordance, threshold is not data-driven")

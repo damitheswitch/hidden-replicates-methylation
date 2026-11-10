@@ -17,16 +17,11 @@ def _standardize(X: np.ndarray) -> np.ndarray:
 
 
 def best_matches(Xtr, Xte, min_joint=1000, chunk=None, approx_impute=False):
-    """For each row of Xte (samples x CpGs, NaN allowed) find the row of Xtr with max Pearson r.
+    """Find the best training profile for each test profile by Pearson correlation.
 
-    * No NaN anywhere: standardize once, one GEMM per test chunk (exact).
-    * NaN present: exact pairwise-complete Pearson r on jointly observed CpGs, from five masked
-      GEMMs per chunk (sums of x, y, xx, yy, xy over the joint set), float32, after centering each
-      value by one global training mean (limits cancellation). Pairs with < min_joint joint CpGs are excluded.
-    * approx_impute=True: NaN -> train CpG mean, then the fast path (documented approximation; use
-      only when joint coverage is high; n_joint is then reported as all CpGs).
-    Returns r (float32, nan if no valid partner), idx (int, -1 if none), n_joint (int).
-    """
+    Xtr, Xte: sample-by-CpG matrices. min_joint: minimum shared observations.
+    chunk: test rows per block. approx_impute: use training means for missing values.
+    Returns arrays of correlations, training row indices, and joint feature counts."""
     Xtr = np.asarray(Xtr, np.float32); Xte = np.asarray(Xte, np.float32)
     if Xtr.ndim != 2 or Xte.ndim != 2 or Xtr.shape[1] != Xte.shape[1] or not len(Xtr):
         raise ValueError("inputs require nonempty two-dimensional training rows and aligned features")
@@ -73,8 +68,12 @@ def best_matches(Xtr, Xte, min_joint=1000, chunk=None, approx_impute=False):
 # ----------------------------------------------------------------------------- calibration
 def concordance_curve(r, dage, edges=DEFAULT_EDGES, age_tol=0.5, n_perm=200, seed=0,
                       age_match=None, age_test=None):
-    """Per r bin [lo, hi): fraction of nearest pairs with |dage| < age_tol, plus a permutation chance
-    rate (partner ages shuffled across test samples). First bin is (-inf, edges[0]); last is open above."""
+    """Calculate age concordance by correlation bin.
+
+    r, dage: correlations and age differences. edges: correlation-bin edges.
+    age_tol: age agreement tolerance. n_perm, seed: permutation count and seed.
+    age_match, age_test: paired ages for permutation estimates.
+    Returns a DataFrame of counts, concordance, and permutation rates."""
     rng = np.random.default_rng(seed)
     lo = np.concatenate([[-np.inf], edges]); hi = np.concatenate([edges, [np.inf]])
     r = np.asarray(r, float); dage = np.asarray(dage, float)
@@ -99,8 +98,10 @@ def concordance_curve(r, dage, edges=DEFAULT_EDGES, age_tol=0.5, n_perm=200, see
 
 
 def calibrate_threshold(curve: pd.DataFrame, target=0.9):
-    """Lowest finite bin edge such that every non-empty (with ages) bin at/above it has concordance >= target.
-    None if the top non-empty bin already fails."""
+    """Select the lowest bin edge meeting the concordance target in all higher nonempty bins.
+
+    curve: concordance DataFrame. target: minimum concordance.
+    Returns the threshold as a float, or None if no threshold qualifies."""
     c = curve[np.isfinite(curve.bin_lo)].reset_index(drop=True)
     thr = None
     for k in range(len(c) - 1, -1, -1):
@@ -126,6 +127,9 @@ class AuditResult:
     params: dict = field(default_factory=dict)
 
     def summary(self) -> dict:
+        """Summarize the audit result.
+
+        Returns a dictionary of counts, threshold, and parameters."""
         m = self.matches
         return dict(n_test=len(m), n_copies=int(m.is_copy.sum()), n_exact=int(m.exact.sum()),
                     threshold=self.threshold, threshold_calibrated=self.calibrated,
@@ -137,10 +141,13 @@ def audit(train_betas, test_betas, train_meta=None, test_meta=None, *, age_col="
           exact_tol=1e-6, chunk=None, approx_impute=False, n_perm=200, seed=0) -> AuditResult:
     """Audit test samples for candidate profile matches to training samples.
 
-    train_betas/test_betas: DataFrames CpGs x samples (NaN allowed); CpGs are intersected by label.
-    train_meta/test_meta: optional DataFrames indexed by sample id with `age_col` and `dataset_col`.
-    The legacy is_copy flag identifies a candidate when r >= the calibrated threshold or values are numerically exact; it does not establish physical identity.
-    """
+    train_betas, test_betas: CpG-by-sample DataFrames. train_meta, test_meta:
+    optional sample-indexed metadata. age_col, dataset_col: metadata column names.
+    min_joint: minimum joint CpGs. age_tol, target_concordance, edges: calibration
+    settings. fallback_threshold: threshold when calibration fails. exact_tol:
+    numerical equality tolerance. chunk: test rows per block. approx_impute:
+    fill missing values with training means. n_perm, seed: permutation settings.
+    Returns an AuditResult; its historical is_copy field marks candidates, not proof."""
     if train_betas.index.has_duplicates or test_betas.index.has_duplicates:
         raise ValueError("feature identifiers must be unique")
     if train_betas.columns.has_duplicates or test_betas.columns.has_duplicates:

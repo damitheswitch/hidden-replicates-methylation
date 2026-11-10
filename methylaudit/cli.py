@@ -19,6 +19,10 @@ def _read(path):
 
 
 def main(argv=None):
+    """Run the command-line interface.
+
+    argv: Optional argument list; defaults to process arguments.
+    Returns None after writing output files."""
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "graph":
         from pathlib import Path
