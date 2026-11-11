@@ -12,7 +12,7 @@ authors:
 doi: 10.5281/zenodo.24075801
 preferred-citation:
   type: article
-  title: "Hidden reuse of DNA methylation arrays across public repositories inflates epigenetic clock accuracy"
+  title: "Hidden reuse of DNA methylation arrays across public datasets inflates apparent epigenetic clock accuracy"
   authors:
     - family-names: Charradi
       given-names: Imad
