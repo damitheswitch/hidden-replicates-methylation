@@ -4,7 +4,7 @@ methylaudit finds records in DNA methylation datasets that share a source (reuse
 
 ## Why it exists
 
-A copy of the same array in training cut ridge error about sixfold in two source families. In a diagnostic on 204 reprocessed same-array pairs, exact matching found none while nearest-neighbour ranking found all. Fixed thresholds missed copies that ranking found. See the [paper](TO_BE_FILLED).
+A copy of the same array in training cut ridge error about sixfold in two source families. In a diagnostic on 204 reprocessed same-array pairs, exact matching found none while nearest-neighbour ranking found all. Fixed thresholds missed copies that ranking found. The accompanying paper is *Hidden reuse of DNA methylation arrays across public datasets inflates apparent epigenetic clock accuracy* (bioRxiv preprint).
 
 ## Install
 
@@ -73,7 +73,7 @@ python -m pytest tests -m "not slow"
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). Paper DOI: TO_BE_FILLED. Software archive: https://doi.org/10.5281/zenodo.24075801.
+See [CITATION.cff](CITATION.cff). Paper: bioRxiv preprint; the link will be added here once it is posted. Software archive: https://doi.org/10.5281/zenodo.24075801.
 
 ## License
 

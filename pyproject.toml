@@ -26,7 +26,6 @@ dependencies = ["numpy>=1.24,<3", "pandas>=2,<4"]
 
 [project.urls]
 Repository = "https://github.com/damitheswitch/hidden-replicates-methylation"
-Paper = "TO_BE_FILLED"
 
 [project.optional-dependencies]
 parquet = ["pyarrow>=12,<27"]
