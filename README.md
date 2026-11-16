@@ -73,7 +73,7 @@ python -m pytest tests -m "not slow"
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). Paper: bioRxiv preprint; the link will be added here once it is posted. Software archive: https://doi.org/10.5281/zenodo.24075801.
+See [CITATION.cff](CITATION.cff). Paper: bioRxiv preprint; the link will be added here once it is posted. Software archive: https://doi.org/10.5281/zenodo.24075801. Data and analysis archive: https://doi.org/10.5281/zenodo.24076744.
 
 ## License
 
