@@ -10,11 +10,13 @@ authors:
     affiliation: Xidian University
     orcid: https://orcid.org/0009-0006-3334-6157
 doi: 10.5281/zenodo.24075801
-preferred-citation:
-  type: unpublished
-  title: "Hidden reuse of DNA methylation arrays across public datasets can inflate apparent epigenetic clock accuracy"
-  authors:
-    - family-names: Charradi
-      given-names: Imad
-      affiliation: Xidian University
-      orcid: https://orcid.org/0009-0006-3334-6157
+references:
+  - type: generic
+    title: "Hidden reuse of DNA methylation arrays across public datasets can inflate apparent epigenetic clock accuracy"
+    notes: "Preprint, version 1, Research Square"
+    doi: 10.21203/rs.3.rs-11898022/v1
+    authors:
+      - family-names: Charradi
+        given-names: Imad
+      - family-names: Wang
+        given-names: Rongfang
