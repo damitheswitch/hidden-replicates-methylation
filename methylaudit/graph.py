@@ -20,7 +20,8 @@ def build_partitions(records, pairs, *, benchmark_population_size=None):
     records: DataFrame with dataset_id, sample_id, and partition. pairs: DataFrame
     with endpoint keys, evidence, and disposition. benchmark_population_size:
     optional total benchmark count for scope reporting. Contradictory components
-    are quarantined. Returns a GraphResult containing ledger, masks, and checks."""
+    are quarantined. The integer primary_group and candidate_group columns of masks can be
+    passed as groups to scikit-learn GroupKFold. Returns a GraphResult containing ledger, masks, and checks."""
     r = records.copy()
     e = pairs.copy()
     required = {"dataset_id", "sample_id", "partition"}
@@ -132,6 +133,7 @@ def build_partitions(records, pairs, *, benchmark_population_size=None):
         out[policy + "_component"] = [
             min(groups[find(k)]) if k in par else k for k in r.key
         ]
+        out[policy + "_group"] = pd.factorize(out[policy + "_component"])[0]
         out[policy + "_quarantine"] = [k in par and find(k) in bad for k in r.key]
         for order in ["first", "last"]:
             within = set()

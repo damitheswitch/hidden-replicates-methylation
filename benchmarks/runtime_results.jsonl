@@ -1,0 +1,15 @@
+{"train": 1000, "test": 1000, "cpgs": 5000, "missing": 0.0, "seconds": 1.1, "input_gb": 0.13, "peak_gb": 0.2, "physical_cores": 16, "logical_cores": 22}
+{"train": 7419, "test": 10006, "cpgs": 5000, "missing": 0.0, "seconds": 19.4, "input_gb": 0.44, "peak_gb": 1.24, "physical_cores": 16, "logical_cores": 22}
+{"train": 2000, "test": 2000, "cpgs": 70110, "missing": 0.0, "seconds": 30.3, "input_gb": 1.22, "peak_gb": 3.46, "physical_cores": 16, "logical_cores": 22}
+{"train": 7419, "test": 10006, "cpgs": 5000, "missing": 0.02, "seconds": 53.4, "input_gb": 0.44, "peak_gb": 1.96, "physical_cores": 16, "logical_cores": 22}
+{"train": 2000, "test": 2000, "cpgs": 70110, "missing": 0.02, "seconds": 65.1, "input_gb": 1.22, "peak_gb": 4.66, "physical_cores": 16, "logical_cores": 22}
+{"train": 1000, "test": 1000, "cpgs": 5000, "missing": 0.0, "seconds": 1.5, "input_gb": 0.13, "peak_gb": 0.2, "physical_cores": 16, "logical_cores": 22}
+{"train": 7419, "test": 10006, "cpgs": 5000, "missing": 0.0, "seconds": 60.4, "input_gb": 0.44, "peak_gb": 1.24, "physical_cores": 16, "logical_cores": 22}
+{"train": 7419, "test": 10006, "cpgs": 5000, "missing": 0.02, "seconds": 217.0, "input_gb": 0.44, "peak_gb": 1.97, "physical_cores": 16, "logical_cores": 22}
+{"train": 2000, "test": 2000, "cpgs": 70110, "missing": 0.0, "seconds": 87.1, "input_gb": 1.22, "peak_gb": 3.46, "physical_cores": 16, "logical_cores": 22}
+{"train": 2000, "test": 2000, "cpgs": 70110, "missing": 0.02, "seconds": 198.2, "input_gb": 1.22, "peak_gb": 4.48, "physical_cores": 16, "logical_cores": 22}
+{"train": 1000, "test": 1000, "cpgs": 5000, "missing": 0.0, "seconds": 2.3, "input_gb": 0.13, "peak_gb": 0.2, "physical_cores": 16, "logical_cores": 22}
+{"train": 7419, "test": 10006, "cpgs": 5000, "missing": 0.0, "seconds": 48.2, "input_gb": 0.44, "peak_gb": 1.24, "physical_cores": 16, "logical_cores": 22}
+{"train": 7419, "test": 10006, "cpgs": 5000, "missing": 0.02, "seconds": 199.5, "input_gb": 0.44, "peak_gb": 1.96, "physical_cores": 16, "logical_cores": 22}
+{"train": 2000, "test": 2000, "cpgs": 70110, "missing": 0.0, "seconds": 66.1, "input_gb": 1.22, "peak_gb": 3.46, "physical_cores": 16, "logical_cores": 22}
+{"train": 2000, "test": 2000, "cpgs": 70110, "missing": 0.02, "seconds": 115.2, "input_gb": 1.22, "peak_gb": 4.66, "physical_cores": 16, "logical_cores": 22}

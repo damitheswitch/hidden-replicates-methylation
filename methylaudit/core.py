@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
+KEEP_SCORES_BYTES = 5e8  # audit() scores pairs once, not twice, below this matrix size
 DEFAULT_EDGES = np.round(np.arange(0.990, 1.00001, 0.0005), 4)
 
 
@@ -17,12 +18,10 @@ def _standardize(X: np.ndarray) -> np.ndarray:
     return Z
 
 
-def best_matches(Xtr, Xte, min_joint=1000, chunk=None, approx_impute=False):
-    """Find the best training profile for each test profile by Pearson correlation.
+def _score_blocks(Xtr, Xte, min_joint=1000, chunk=None, approx_impute=False):
+    """Yield (first test row, correlation block, joint-count block or None).
 
-    Xtr, Xte: sample-by-CpG matrices. min_joint: minimum shared observations.
-    chunk: test rows per block. approx_impute: use training means for missing values.
-    Returns arrays of correlations, training row indices, and joint feature counts."""
+    Ineligible pairs score -inf. The count is None when no value is missing."""
     Xtr = np.asarray(Xtr, np.float32)
     Xte = np.asarray(Xte, np.float32)
     if Xtr.ndim != 2 or Xte.ndim != 2 or Xtr.shape[1] != Xte.shape[1] or not len(Xtr):
@@ -34,9 +33,6 @@ def best_matches(Xtr, Xte, min_joint=1000, chunk=None, approx_impute=False):
     if min_joint < 2 or p < min_joint:
         raise ValueError("insufficient aligned features for min_joint")
     chunk = chunk or int(max(16, min(512, 2e7 // max(n_tr, 1))))
-    r = np.full(n_te, np.nan, np.float32)
-    idx = np.full(n_te, -1, np.int64)
-    nj = np.zeros(n_te, np.int64)
     has_nan = bool(
         np.isnan(Xte).any()
         or any(np.isnan(Xtr[i : i + 2048]).any() for i in range(0, n_tr, 2048))
@@ -47,23 +43,18 @@ def best_matches(Xtr, Xte, min_joint=1000, chunk=None, approx_impute=False):
         Xtr = np.where(np.isnan(Xtr), mu, Xtr)
         Xte = np.where(np.isnan(Xte), mu, Xte)
         has_nan = False
-    ar = np.arange(chunk)
     if not has_nan:
         Z = np.empty((n_tr, p), np.float32)  # blockwise: Xtr may be a memmap
         for i in range(0, n_tr, 2048):
             Z[i : i + 2048] = _standardize(np.asarray(Xtr[i : i + 2048]))
+        flat = np.linalg.norm(Z, axis=1) < 1e-8
         for i in range(0, n_te, chunk):
             block = Xte[i : i + chunk]
             S = _standardize(block) @ Z.T
-            S[:, np.linalg.norm(Z, axis=1) < 1e-8] = -np.inf
+            S[:, flat] = -np.inf
             S[np.std(block, axis=1) < 1e-8, :] = -np.inf
-            j = S.argmax(1)
-            values = S[ar[: len(j)], j]
-            valid = np.isfinite(values)
-            r[i : i + chunk] = np.where(valid, values, np.nan)
-            idx[i : i + chunk] = np.where(valid, j, -1)
-            nj[i : i + chunk] = np.where(valid, p, 0)
-        return np.clip(r, -1, 1), idx, nj
+            yield i, S, None
+        return
     Ms = (~np.isnan(Xtr)).astype(np.float32)
     mu = np.float32(
         np.nanmean(Xtr)
@@ -84,13 +75,32 @@ def best_matches(Xtr, Xte, min_joint=1000, chunk=None, approx_impute=False):
         vy = n * syy - sy * sy
         S = (n * sxy - sx * sy) / np.sqrt(np.maximum(vx * vy, 1e-12))
         S[(n < min_joint) | (vx <= 1e-10) | (vy <= 1e-10) | ~np.isfinite(S)] = -np.inf
+        yield i, S, n
+
+
+def best_matches(
+    Xtr, Xte, min_joint=1000, chunk=None, approx_impute=False, *, blocks=None
+):
+    """Find the best training profile for each test profile by Pearson correlation.
+
+    Xtr, Xte: sample-by-CpG matrices. min_joint: minimum shared observations.
+    chunk: test rows per block. approx_impute: use training means for missing values.
+    blocks: correlation blocks already computed for the same inputs.
+    Returns arrays of correlations, training row indices, and joint feature counts."""
+    n_te = len(Xte)
+    r = np.full(n_te, np.nan, np.float32)
+    idx = np.full(n_te, -1, np.int64)
+    nj = np.zeros(n_te, np.int64)
+    if blocks is None:
+        blocks = _score_blocks(Xtr, Xte, min_joint, chunk, approx_impute)
+    for i, S, n in blocks:
         j = S.argmax(1)
-        a = ar[: len(j)]
+        a = np.arange(len(j))
         v = S[a, j]
         ok = np.isfinite(v)
-        r[i : i + chunk] = np.where(ok, v, np.nan)
-        idx[i : i + chunk] = np.where(ok, j, -1)
-        nj[i : i + chunk] = np.where(ok, n[a, j], 0)
+        r[i : i + len(j)] = np.where(ok, v, np.nan)
+        idx[i : i + len(j)] = np.where(ok, j, -1)
+        nj[i : i + len(j)] = np.where(ok, np.shape(Xtr)[1] if n is None else n[a, j], 0)
     return np.clip(r, -1, 1), idx, nj
 
 
@@ -180,6 +190,8 @@ class AuditResult:
     dataset_counts: pd.DataFrame
     split: dict
     params: dict = field(default_factory=dict)
+    train_datasets: pd.Series | None = None
+    shared_barcodes: pd.DataFrame | None = None
 
     def summary(self) -> dict:
         """Summarize the audit result.
@@ -190,6 +202,10 @@ class AuditResult:
             n_test=len(m),
             n_copies=int(m.is_copy.sum()),
             n_exact=int(m.exact.sum()),
+            n_mutual_nn=int(m.is_mutual_nn.sum()),
+            n_shared_barcode_pairs=None
+            if self.shared_barcodes is None
+            else len(self.shared_barcodes),
             threshold=self.threshold,
             threshold_calibrated=self.calibrated,
             chance_concordance=self.chance_rate,
@@ -215,6 +231,7 @@ def audit(
     approx_impute=False,
     n_perm=200,
     seed=0,
+    barcode_col="barcode",
 ) -> AuditResult:
     """Audit test samples for candidate profile matches to training samples.
 
@@ -224,7 +241,12 @@ def audit(
     settings. fallback_threshold: threshold when calibration fails. exact_tol:
     numerical equality tolerance. chunk: test rows per block. approx_impute:
     fill missing values with training means. n_perm, seed: permutation settings.
-    Returns an AuditResult; its historical is_copy field marks candidates, not proof."""
+    barcode_col: optional metadata column holding Sentrix chip and position.
+    Returns an AuditResult. Its matches table gives, for every test sample, the nearest
+    training sample with r, margin over the runner-up, reverse rank and mutual status;
+    same_barcode when both tables have barcodes; and SNP-probe concordance when both
+    matrices hold rs probes. The historical is_copy field applies the correlation
+    threshold only. It misses many reprocessed copies, so screen by rank and margin."""
     if train_betas.index.has_duplicates or test_betas.index.has_duplicates:
         raise ValueError("feature identifiers must be unique")
     if train_betas.columns.has_duplicates or test_betas.columns.has_duplicates:
@@ -238,7 +260,10 @@ def audit(
     Xte = test_betas.loc[cpgs].to_numpy(np.float32).T
     tr_ids = np.asarray(train_betas.columns)
     te_ids = np.asarray(test_betas.columns)
-    r, idx, nj = best_matches(Xtr, Xte, min_joint, chunk, approx_impute)
+    blocks = None
+    if 4 * len(tr_ids) * len(te_ids) <= KEEP_SCORES_BYTES:
+        blocks = list(_score_blocks(Xtr, Xte, min_joint, chunk, approx_impute))
+    r, idx, nj = best_matches(Xtr, Xte, min_joint, chunk, approx_impute, blocks=blocks)
 
     def col(meta, ids, name):
         isage = name == age_col
@@ -299,6 +324,31 @@ def audit(
         )
     ).set_index("test_id")
     m["is_copy"] = (m.r >= thr) | m.exact
+    from .evidence import parse_sentrix, shared_barcodes, snp_concordance
+    from .ranking import rank_evidence
+
+    ranks = rank_evidence(Xtr, Xte, idx, min_joint, chunk, approx_impute, blocks=blocks)
+    for c in ranks:
+        m[c] = ranks[c].array
+    shared = None
+    if all(t is not None and barcode_col in t.columns for t in (train_meta, test_meta)):
+        tr_b = pd.DataFrame({barcode_col: train_meta[barcode_col].reindex(tr_ids)})
+        te_b = pd.DataFrame({barcode_col: test_meta[barcode_col].reindex(te_ids)})
+        shared = shared_barcodes(tr_b, te_b, barcode_col)
+        p, q = parse_sentrix(tr_b[barcode_col]), parse_sentrix(te_b[barcode_col])
+        m["same_barcode"] = pd.array(
+            [
+                pd.NA
+                if not ok[i] or q[i] is None or p[j[i]] is None
+                else q[i] == p[j[i]]
+                for i in range(len(te_ids))
+            ],
+            dtype="boolean",
+        )
+    if any(str(c).startswith("rs") for c in cpgs):
+        snp = snp_concordance(train_betas, test_betas, m.best_train_id, te_ids)
+        for c in snp:
+            m[c] = snp[c].to_numpy()
     counts = (
         m.assign(test_dataset=m.test_dataset.fillna("(all)"))
         .groupby("test_dataset")
@@ -322,4 +372,15 @@ def audit(
         approx_impute=approx_impute,
         n_train=len(tr_ids),
     )
-    return AuditResult(m, curve, thr, calibrated, chance, counts, split, params)
+    return AuditResult(
+        m,
+        curve,
+        thr,
+        calibrated,
+        chance,
+        counts,
+        split,
+        params,
+        pd.Series(col(train_meta, tr_ids, dataset_col), index=tr_ids),
+        shared,
+    )

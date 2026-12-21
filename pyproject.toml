@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "methylaudit"
-version = "0.3.0"
+version = "0.4.0"
 description = "Audit candidate profile matches and identity evidence in DNA-methylation datasets"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -29,7 +29,7 @@ Repository = "https://github.com/damitheswitch/hidden-replicates-methylation"
 
 [project.optional-dependencies]
 parquet = ["pyarrow>=12,<27"]
-test = ["pytest", "pyarrow"]
+test = ["pytest", "pyarrow", "scikit-learn"]
 
 [project.scripts]
 methylaudit = "methylaudit.cli:main"

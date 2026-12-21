@@ -1,0 +1,13 @@
+                                                                                   0                                                        1
+family                     204 reprocessed same-array pairs (GSE128235 vs GSE125105)  176 GSE107946 queries, 150 documented links to GSE70460
+queries                                                                          204                                                      176
+references                                                                     17217                                                    17575
+documented                                                                       204                                                      150
+partner_first                                                                    204                                                      150
+flagged_by_threshold                                                               0                                                      132
+mutual_nn                                                                        204                                                      150
+max_abs_r_difference                                                             0.0                                                      0.0
+max_abs_margin_difference                                                        0.0                                                      0.0
+min_margin                                                                  0.001196                                                 0.007848
+margin_at_least_0.001                                                            204                                                      150
+undocumented_mutual_nn                                                             0                                                        0

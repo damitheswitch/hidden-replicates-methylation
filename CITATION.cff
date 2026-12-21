@@ -1,7 +1,9 @@
 cff-version: 1.2.0
 message: If you use this software, please cite it using this file.
 title: methylaudit
-version: 0.3.0
+version: 0.4.0
+doi: 10.5281/zenodo.25468488
+date-released: 2026-12-21
 license: GPL-3.0-only
 repository-code: https://github.com/damitheswitch/hidden-replicates-methylation
 authors:
@@ -9,14 +11,15 @@ authors:
     given-names: Imad
     affiliation: Xidian University
     orcid: https://orcid.org/0009-0006-3334-6157
-doi: 10.5281/zenodo.24075801
 references:
   - type: generic
     title: "Hidden reuse of DNA methylation arrays across public datasets can inflate apparent epigenetic clock accuracy"
-    notes: "Preprint, version 1, Research Square"
-    doi: 10.21203/rs.3.rs-11898022/v1
+    notes: "Preprint, version 2, Research Square"
+    doi: 10.21203/rs.3.rs-11898022/v2
     authors:
       - family-names: Charradi
         given-names: Imad
       - family-names: Wang
         given-names: Rongfang
+      - family-names: Zhou
+        given-names: Zhiguo

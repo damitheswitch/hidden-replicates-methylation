@@ -1,4 +1,4 @@
-"""Command line: methylaudit --train train.parquet --test test.parquet --out report/"""
+"""Command line: methylaudit audit --train train.parquet --test test.parquet --out report/"""
 
 import argparse
 import sys
@@ -52,9 +52,12 @@ def main(argv=None):
         (dest / "checks.json").write_text(json.dumps(result.checks, indent=2))
         print("Graph output:", dest)
         return 0
+    if argv and argv[0] == "audit":  # the bare form without a subcommand still works
+        argv = argv[1:]
     a = argparse.ArgumentParser(
-        prog="methylaudit",
-        description="Find candidate profile matches between training and test samples.",
+        prog="methylaudit audit",
+        description="Find candidate profile matches between training and test samples. "
+        "Use 'methylaudit graph' to build relationship-aware masks from reviewed pairs.",
     )
     a.add_argument(
         "--train", required=True, help="CpGs x samples table (parquet/csv/tsv)"
@@ -66,6 +69,11 @@ def main(argv=None):
     a.add_argument("--test-meta")
     a.add_argument("--age-col", default="age")
     a.add_argument("--dataset-col", default="dataset")
+    a.add_argument(
+        "--barcode-col",
+        default="barcode",
+        help="metadata column with Sentrix chip and position",
+    )
     a.add_argument("--out", default="report")
     a.add_argument("--min-joint", type=int, default=1000)
     a.add_argument("--age-tol", type=float, default=0.5)
@@ -93,12 +101,14 @@ def main(argv=None):
         approx_impute=o.approx_impute,
         chunk=o.chunk,
         n_perm=o.n_perm,
+        barcode_col=o.barcode_col,
     )
     save(res, o.out)
     s = res.summary()
     print(
         f"threshold r>={res.threshold:.4f} ({'calibrated' if res.calibrated else 'FALLBACK'}); "
-        f"{s['n_copies']}/{s['n_test']} test samples flagged as candidates ({s['n_exact']} numerically exact). Report: {o.out}/report.md"
+        f"{s['n_copies']}/{s['n_test']} test samples flagged as candidates ({s['n_exact']} numerically exact); "
+        f"{s['n_mutual_nn']} mutual nearest neighbours to review. Report: {o.out}/report.md"
     )
     return 0
 
