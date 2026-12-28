@@ -24,7 +24,7 @@ mu = rng.beta(0.4, 0.4, p).astype(np.float32)[:, None]
 
 
 def table(n, name):
-    X = mu + 0.03 * rng.standard_normal((p, n), dtype=np.float32)
+    X = np.clip(mu + 0.03 * rng.standard_normal((p, n), dtype=np.float32), 0, 1)
     if miss:
         for k in range(n):
             X[rng.random(p) < miss, k] = np.nan
@@ -44,7 +44,7 @@ def watch():
 
 
 base = proc.memory_info().rss
-t = threading.Thread(target=watch)
+t = threading.Thread(target=watch, daemon=True)
 t.start()
 start = time.perf_counter()
 audit(tr, te)

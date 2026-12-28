@@ -37,7 +37,7 @@ def family(nan_frac=0.0, n=40, p=1500, seed=4):
 @pytest.mark.parametrize("chunk", [7, None])
 def test_rank_columns_match_brute_force(nan_frac, chunk):
     tr, te = family(nan_frac)
-    m = audit(tr, te, min_joint=500, chunk=chunk).matches
+    m = audit(tr, te, min_joint=500, chunk=chunk, cpg_call_rate=0).matches
     R = pd.concat([te, tr], axis=1).corr().loc[te.columns, tr.columns]
     for t in te.columns:
         s = R.loc[t].sort_values(ascending=False)
@@ -183,7 +183,8 @@ def test_cli_audit_then_graph(tmp_path):
     assert barcode_pairs.disposition.eq("unreviewed").all()
     assert barcode_pairs.loc[("tr0", "te0"), "r"] > 0
     barcode_only = barcode_pairs.loc[[("tr30", "te0"), ("tr31", "te29")]]
-    assert barcode_only[["r", "margin", "reverse_rank", "n_joint"]].isna().all().all()
+    assert barcode_only[["margin", "reverse_rank"]].isna().all().all()
+    assert barcode_only.reason.eq("shared_barcode").all()
     graph = ["graph", "--records", str(tmp_path / "a" / "records.csv")]
     graph += [
         "--pairs",

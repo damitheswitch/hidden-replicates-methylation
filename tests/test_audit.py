@@ -61,7 +61,7 @@ def make(nan_frac=0.0, seed=1):
 @pytest.mark.parametrize("nan_frac", [0.0, 0.03])
 def test_planted_copies(nan_frac):
     tr, te, trm, tem, truth, pick, is_exact = make(nan_frac)
-    res = audit(tr, te, trm, tem, min_joint=500)
+    res = audit(tr, te, trm, tem, min_joint=500, calibrate=True)
     m = res.matches
     flagged = m.is_copy.to_numpy()
     recall = flagged[truth].mean()

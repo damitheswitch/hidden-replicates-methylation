@@ -14,14 +14,12 @@ class GraphResult:
     checks: dict
 
 
-def build_partitions(records, pairs, *, benchmark_population_size=None):
-    """Create within and combined masks from labelled relationship edges.
+NOT_REUSE = ["different_donor", "same_donor_distinct", "rejected"]
+DISPOSITIONS = {"unreviewed", "unresolved", "confirmed", *NOT_REUSE}
 
-    records: DataFrame with dataset_id, sample_id, and partition. pairs: DataFrame
-    with endpoint keys, evidence, and disposition. benchmark_population_size:
-    optional total benchmark count for scope reporting. Contradictory components
-    are quarantined. The integer primary_group and candidate_group columns of masks can be
-    passed as groups to scikit-learn GroupKFold. Returns a GraphResult containing ledger, masks, and checks."""
+
+def prepare(records, pairs, *, reviewed_only=False):
+    """Validate records and pairs, and mark the pairs that join records under each policy."""
     r = records.copy()
     e = pairs.copy()
     required = {"dataset_id", "sample_id", "partition"}
@@ -61,8 +59,7 @@ def build_partitions(records, pairs, *, benchmark_population_size=None):
     e["a"] = list(zip(e.dataset_a.astype(str), e.sample_a.astype(str)))
     e["b"] = list(zip(e.dataset_b.astype(str), e.sample_b.astype(str)))
     allowed = {"same_array", "exact_profile", "correlation_candidate", "unresolved"}
-    disp = {"unreviewed", "unresolved", "different_donor", "same_donor_distinct"}
-    if not set(e.evidence).issubset(allowed) or not set(e.disposition).issubset(disp):
+    if not set(e.evidence).issubset(allowed) or not set(e.disposition).issubset(DISPOSITIONS):
         raise ValueError("unknown evidence or disposition")
     keys = set(r.key)
     edgekeys = [tuple(sorted((a, b))) for a, b in zip(e.a, e.b)]
@@ -70,12 +67,32 @@ def build_partitions(records, pairs, *, benchmark_population_size=None):
         raise ValueError("pair contains invalid or unknown endpoint")
     if len(set(edgekeys)) != len(edgekeys):
         raise ValueError("duplicate unordered pair")
-    e["primary_edge"] = e.evidence.isin(
-        ["same_array", "exact_profile"]
-    ) & ~e.disposition.isin(["different_donor", "same_donor_distinct"])
-    e["candidate_edge"] = e.evidence.ne("unresolved") & ~e.disposition.isin(
-        ["different_donor", "same_donor_distinct"]
+    if (e.evidence.eq("same_array") & e.disposition.isin(NOT_REUSE[:2])).any():
+        raise ValueError(
+            "a same_array pair cannot be reviewed as different_donor or same_donor_distinct; "
+            "correct its evidence or mark it rejected"
+        )
+    allowed_edge = ~e.disposition.isin(NOT_REUSE)
+    if reviewed_only:
+        allowed_edge &= e.disposition.eq("confirmed")
+    confirmed = e.disposition.eq("confirmed")
+    e["primary_edge"] = allowed_edge & (
+        e.evidence.isin(["same_array", "exact_profile"]) | confirmed
     )
+    e["candidate_edge"] = allowed_edge & (e.evidence.ne("unresolved") | confirmed)
+    return r, e
+
+
+def build_partitions(records, pairs, *, benchmark_population_size=None, reviewed_only=False):
+    """Create within and combined masks from labelled relationship edges.
+
+    records: DataFrame with dataset_id, sample_id, and partition. pairs: DataFrame
+    with endpoint keys, evidence, and disposition. benchmark_population_size:
+    optional total benchmark count for scope reporting. reviewed_only: use only pairs whose
+    disposition is confirmed. Contradictory components
+    are quarantined. The integer primary_group and candidate_group columns of masks can be
+    passed as groups to scikit-learn GroupKFold. Returns a GraphResult containing ledger, masks, and checks."""
+    r, e = prepare(records, pairs, reviewed_only=reviewed_only)
     negatives = e[e.disposition.isin(["different_donor", "same_donor_distinct"])]
     n_bench = int((r.partition == "bench").sum())
     if benchmark_population_size is not None and benchmark_population_size < n_bench:
@@ -133,7 +150,8 @@ def build_partitions(records, pairs, *, benchmark_population_size=None):
         out[policy + "_component"] = [
             min(groups[find(k)]) if k in par else k for k in r.key
         ]
-        out[policy + "_group"] = pd.factorize(out[policy + "_component"])[0]
+        number = {c: i for i, c in enumerate(sorted(set(out[policy + "_component"])))}
+        out[policy + "_group"] = out[policy + "_component"].map(number)
         out[policy + "_quarantine"] = [k in par and find(k) in bad for k in r.key]
         for order in ["first", "last"]:
             within = set()
@@ -160,6 +178,9 @@ def build_partitions(records, pairs, *, benchmark_population_size=None):
             raise AssertionError("partition safety validation failed")
         checks[policy] = {
             "edges": int(e[policy + "_edge"].sum()),
+            "unreviewed_edges": int(
+                (e[policy + "_edge"] & e.disposition.eq("unreviewed")).sum()
+            ),
             "contradictory_components": len(bad),
             "retained_train_paths": retained_train_paths,
             "retained_contradictions": retained_contradictions,

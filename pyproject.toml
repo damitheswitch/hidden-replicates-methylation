@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "methylaudit"
-version = "0.4.0"
+version = "0.5.0"
 description = "Audit candidate profile matches and identity evidence in DNA-methylation datasets"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -32,7 +32,7 @@ parquet = ["pyarrow>=12,<27"]
 test = ["pytest", "pyarrow", "scikit-learn"]
 
 [project.scripts]
-methylaudit = "methylaudit.cli:main"
+methylaudit = "methylaudit.cli:console"
 
 [tool.setuptools]
 packages = ["methylaudit"]
