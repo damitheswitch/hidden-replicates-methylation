@@ -25,6 +25,7 @@
 - Input is refused if it holds infinite values, values outside [0, 1], repeated identifiers, text cells, text ages, metadata that match no sample, or if a named column does not exist. Identifiers are read as text.
 - `run.json` records version, code hash, settings, input and output hashes, and review workload. Output folders must be new or empty. Files have the same bytes on Windows and Linux.
 - Command-line errors are one line with exit status 2; `--version` prints the version.
+- `examples/end_to_end.py` runs the whole workflow on simulated data. Run times in the README are measured with this version, which is slower than 0.4.0.
 
 ## 0.4.0
 

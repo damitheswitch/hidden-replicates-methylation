@@ -135,13 +135,13 @@ Pairs CSV:
 
 | Training × evaluation records | CpGs | Missing values | Seconds, median (range) | Peak memory, GB |
 | --- | --- | --- | --- | --- |
-| 1,000 × 1,000 | 5,000 | none | 2 (1–2) | 0.2 |
-| 7,419 × 10,006 | 5,000 | none | 48 (19–60) | 1.2 |
-| 7,419 × 10,006 | 5,000 | 2% | 200 (53–217) | 2.0 |
-| 2,000 × 2,000 | 70,110 | none | 66 (30–87) | 3.5 |
-| 2,000 × 2,000 | 70,110 | 2% | 115 (65–198) | 4.7 |
+| 1,000 × 1,000 | 5,000 | none | 1.7 (1.6–1.8) | 0.2 |
+| 7,419 × 10,006 | 5,000 | none | 70 (65–76) | 1.5 |
+| 7,419 × 10,006 | 5,000 | 2% | 132 (124–149) | 2.2 |
+| 2,000 × 2,000 | 70,110 | none | 213 (192–218) | 4.2 |
+| 2,000 × 2,000 | 70,110 | 2% | 378 (332–510) | 5.4 |
 
-Three runs per row on a laptop (16 physical cores, 32 GB memory, CPU only) with random profiles and ordinary desktop programs open, hence the wide ranges. Times exclude reading the files; memory includes the matrices. Reproduce with `python benchmarks/runtime.py N_TRAIN N_TEST N_CPGS MISSING_FRACTION` (needs `psutil`). Screening on a few thousand CpGs is enough for a first pass.
+Version 0.5.0, five runs per row on a laptop (16 physical cores, 32 GB memory, CPU only) with random profiles. Each run started only when other programs used less than 20% of the processor. Times exclude reading the files; memory includes the matrices. Reproduce with `python benchmarks/runtime.py N_TRAIN N_TEST N_CPGS MISSING_FRACTION` (needs `psutil`). Screening on a few thousand CpGs is enough for a first pass.
 
 ## Tests
 
@@ -152,7 +152,7 @@ python -m pytest tests -m "not slow"
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). Preprint (version 2, Research Square): https://doi.org/10.21203/rs.3.rs-11898022/v2. Software archive of version 0.4.0: https://doi.org/10.5281/zenodo.25468488. Data and analysis archive: https://doi.org/10.5281/zenodo.24076744.
+See [CITATION.cff](CITATION.cff). Preprint (version 2, Research Square): https://doi.org/10.21203/rs.3.rs-11898022/v2. Software archive of version 0.4.0: https://doi.org/10.5281/zenodo.25468488 (version 0.5.0 is not archived yet; cite 0.4.0 or the commit you used). Data and analysis archive: https://doi.org/10.5281/zenodo.24076744.
 
 ## License
 
