@@ -6,6 +6,12 @@ methylaudit finds records in DNA methylation datasets that share a source (reuse
 
 Training exposure to a counterpart cut ridge error about sixfold in one barcode-confirmed family and one near-identical-profile family. In a diagnostic on 204 reprocessed same-array pairs, exact matching found none while nearest-neighbour ranking placed the known partner first for all of them. (That search used every shared CpG and went in one direction. The call-rate filter below matters more in the other.) Fixed thresholds missed copies that ranking found. The accompanying paper is *Hidden reuse of DNA methylation arrays across public datasets can inflate apparent epigenetic clock accuracy* (preprint, version 2, on Research Square: https://doi.org/10.21203/rs.3.rs-11898022/v2).
 
+## Report an audit
+
+[Reporting checklist and Methods template](REPORTING.md) · [View a simulated result](examples/donor_report.md)
+
+In the worked simulation, review distinguishes **10 reused arrays** from **5 distinct arrays from the same people**. After grouping, zero documented donor groups cross the five folds. Donor status remains unknown for 150 of 180 records. The [report example](examples/report_folds.py) writes aggregate counts without printing sample IDs.
+
 ## Install
 
 From a source checkout:
