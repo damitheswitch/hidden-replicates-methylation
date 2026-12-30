@@ -158,7 +158,7 @@ python -m pytest tests -m "not slow"
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). Preprint (version 2, Research Square): https://doi.org/10.21203/rs.3.rs-11898022/v2. Software archive of version 0.4.0: https://doi.org/10.5281/zenodo.25468488 (version 0.5.0 is not archived yet; cite 0.4.0 or the commit you used). Data and analysis archive: https://doi.org/10.5281/zenodo.24076744.
+See [CITATION.cff](CITATION.cff). Preprint (version 2, Research Square): https://doi.org/10.21203/rs.3.rs-11898022/v2. Software archive of version 0.5.1 (packaging and metadata update to 0.5.0; computational behaviour unchanged): https://doi.org/10.5281/zenodo.25468488. Data and analysis archive: https://doi.org/10.5281/zenodo.24076744.
 
 ## License
 

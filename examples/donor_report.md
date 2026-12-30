@@ -32,7 +32,7 @@ A group can contain several records. The pair counts include any supplied within
 
 ## Methods draft
 
-We used methylaudit 0.5.0 with the primary grouping policy. Of 60 evaluation
+We used methylaudit 0.5.1 with the primary grouping policy. Of 60 evaluation
 records, 10 shared an array group with training. Across 5 folds, 0 documented
 donor groups and 0 additional candidate groups crossed folds. Donor status was
 unknown for 150 of 180 records. There were 0 pending pairs

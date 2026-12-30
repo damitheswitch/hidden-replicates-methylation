@@ -17,7 +17,7 @@ __all__ = [
     "calibrate_threshold",
     "save",
 ]
-__version__ = "0.5.0"
+__version__ = "0.5.1"
 from .graph import GraphResult, build_partitions
 
 __all__ += ["GraphResult", "build_partitions"]
