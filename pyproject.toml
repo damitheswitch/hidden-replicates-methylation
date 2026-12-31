@@ -20,7 +20,7 @@ classifiers = [
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
-  "Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
 dependencies = ["numpy>=1.24,<3", "pandas>=2,<4"]
 

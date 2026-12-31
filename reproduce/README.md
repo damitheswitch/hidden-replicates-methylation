@@ -8,7 +8,7 @@ The data and analysis deposit contains the figures, derived tables, analysis cod
 |---|---|---|
 | Figure 1 | One array, two records; linked benchmark share | `figures/bioinf_figure_1.png`; `figures/scripts/bioinf_fig1_and_abstract.py` |
 | Figure 2 | Controlled exposure | `figures/bioinf_figure_2.png`; `figures/scripts/bioinf_fig2_exposure.py` |
-| Figure 3 | Clock-scale pool | `figures/bioinf_figure_3.png`; `figures/scripts/bioinf_fig3_pool.py` |
+| Figure 3 | Four data splits and two external cohorts | `figures/bioinf_figure_3.png`; `figures/scripts/bioinf_fig3_ladder.py` |
 | Figure 4 | Detection | `figures/bioinf_figure_4.png`; `figures/scripts/bioinf_fig4_detection.py` |
 | Tables S1 | Reciprocal counterpart exposure | Supplementary Section S1; `tables/S1.csv` |
 | Tables S2 | Source evidence and relationship groups | Supplementary Section S2; `tables/S2A.csv`, `tables/S2B.csv` |
@@ -24,8 +24,10 @@ The data and analysis deposit contains the figures, derived tables, analysis cod
 | Tables S12 | Additional controls and audits | Supplementary Section S12; `tables/rev7_*`, `tables/rev8_*`; `rev7_scripts/`, `rev8_scripts/` |
 | Tables S13 | Further robustness and exposure analyses | Supplementary Section S13; `tables/rev9_*`, `tables/rev10_*`; `rev9_scripts/`, `rev10_scripts/` |
 | S14 | Full methods; no numbered table | Supplementary Section S14 |
+| Tables S15 | Data splits, external cohorts, screening, run time, reporting checklist | Supplementary Section S15; `workspace/v9/rev14/`; `PROVENANCE.md` |
 | Figure S1 | Study flow | `figures/bioinf_figure_S1_flow.png`; `figures/scripts/v2_figS1_flow.py --bioinformatics` |
-| Figures S2–S3 | Score components, technical repeats | `figures/figure_S2_*`, `figure_S3_*`; `figures/scripts/v2_figS2_S3_S4_supplementary.py` |
+| Figures S2–S3 | Score components, technical repeats | `figures/bioinf_figure_S2_score_components.png`, `bioinf_figure_S3_technical.png`; `figures/scripts/bioinf_supp_restyle.py` |
 | Figures S4–S6 | Recurrence, pool contrasts, detection | `figures/figure_S4_recurrence.png`, `figure_S5_pool_contrasts.png`, `figure_S6_detection.png`; `figures/scripts/bioinf_figS4_S6.py` |
-| Figure S7 | Benchmark re-evaluation | `figures/figure_6_benchmark.png`; `figures/scripts/fig4_benchmark.py` |
-| Figure S8 | Calibration | `figures/figure_S5_calibration.png`; `figures/scripts/v2_figS5_calibration.py` |
+| Figure S7 | Benchmark re-evaluation | `figures/bioinf_figure_S7_benchmark.png`; `figures/scripts/bioinf_supp_restyle.py` |
+| Figure S8 | Calibration | `figures/bioinf_figure_S8_calibration.png`; `figures/scripts/bioinf_supp_restyle.py` |
+| Figure S9 | Clock-scale pool | `figures/bioinf_figure_S9_pool.png`; `figures/scripts/bioinf_fig3_pool.py` |
